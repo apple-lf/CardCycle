@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardCycle · 卡期助手</title>
+<meta name="description" content="CardCycle（卡期助手）：纯本地离线的信用卡免息期计算与还款提醒工具。">
+<link rel="icon" href="icon.png">
+<style>
+  :root{--primary:#2563EB;--border:#E5E7EB;--text:#111827;--secondary:#6B7280;--bg:#F3F5FA}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:linear-gradient(160deg,#2E6BE0 0%,#4FA3F0 46%,#F3F5FA 46.1%,#F3F5FA 100%);
+    color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    display:flex;flex-direction:column;align-items:center;padding:56px 16px 40px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .hero{text-align:center;color:#fff;margin-bottom:34px}
+  .hero img{width:88px;height:88px;border-radius:22px;box-shadow:0 12px 34px rgba(0,0,0,.2)}
+  .hero h1{font-size:28px;margin:16px 0 4px;letter-spacing:.3px}
+  .hero p{font-size:14px;opacity:.85;margin:0}
+  .links{width:100%;max-width:560px;display:grid;gap:14px}
+  a.card{display:block;background:#fff;border:1px solid rgba(17,24,39,.05);border-radius:18px;padding:22px 24px;
+    text-decoration:none;color:var(--text);box-shadow:0 14px 36px rgba(17,24,39,.08);transition:transform .15s ease,box-shadow .15s ease}
+  a.card:hover{transform:translateY(-2px);box-shadow:0 18px 44px rgba(17,24,39,.12)}
+  a.card .t{font-size:17px;font-weight:700;margin:0 0 2px;color:var(--primary)}
+  a.card .d{font-size:13.5px;color:var(--secondary);margin:0}
+  footer{font-size:12px;color:var(--secondary);margin-top:30px;text-align:center}
+  @media (max-width:640px){body{padding-top:44px}}
+</style>
+</head>
+<body>
+  <div class="hero">
+    <img src="icon.png" alt="CardCycle icon">
+    <h1>CardCycle · 卡期助手</h1>
+    <p>Credit card grace period tracker</p>
+  </div>
+  <div class="links">
+    <a class="card" href="privacy.html">
+      <p class="t">隐私政策 · Privacy Policy</p>
+      <p class="d">了解本 App 如何保护你的数据：纯本地存储，不收集任何信息。</p>
+    </a>
+    <a class="card" href="support.html">
+      <p class="t">帮助与支持 · Support</p>
+      <p class="d">使用指引、常见问题、故障排查与联系方式。</p>
+    </a>
+  </div>
+  <footer>© 2026 CardCycle · 卡期助手</footer>
+</body>
+</html>

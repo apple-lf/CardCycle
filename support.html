@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardCycle Support / 支持</title>
+<meta name="description" content="CardCycle（卡期助手）帮助与常见问题：免息期计算、还款提醒、日历同步、小组件、iCloud 同步与购买恢复。">
+<link rel="icon" href="icon.png">
+<style>
+  :root{
+    --primary:#2563EB; --primary-2:#4FA3F0; --accent:#0EA5E9;
+    --text:#111827; --secondary:#6B7280; --border:#E5E7EB;
+    --bg:#F3F5FA; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.site{
+    background:linear-gradient(135deg,#2E6BE0 0%,#4FA3F0 100%);
+    color:#fff;padding:44px 20px 76px;text-align:center;
+  }
+  .brand{display:flex;align-items:center;justify-content:center;gap:14px}
+  .brand img{width:56px;height:56px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .brand-name{font-size:24px;font-weight:700;letter-spacing:.3px}
+  .brand-sub{font-size:13px;opacity:.8;margin-top:6px}
+  .langbar{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .langbar-inner{
+    max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  }
+  .lang-btn{
+    appearance:none;border:1px solid var(--border);background:#fff;color:#374151;
+    padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;
+    transition:all .15s ease;
+  }
+  .lang-btn:hover{border-color:var(--primary);color:var(--primary)}
+  .lang-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+  main{max-width:880px;margin:-36px auto 0;padding:0 16px 56px}
+  .card{
+    background:var(--card);border-radius:20px;border:1px solid rgba(17,24,39,.04);
+    box-shadow:0 18px 50px rgba(17,24,39,.08);padding:36px 40px;
+  }
+  .doc-title{font-size:30px;font-weight:700;margin:0 0 8px;letter-spacing:-.3px}
+  .meta{font-size:13px;color:var(--secondary);margin:0 0 24px}
+  .intro{font-size:15px;color:#374151;margin:0 0 8px}
+  h2{font-size:19px;font-weight:700;margin:34px 0 12px;display:flex;gap:10px;align-items:baseline}
+  h2 .num{color:var(--primary);font-size:15px;font-weight:700;min-width:22px}
+  p{margin:8px 0;font-size:15px;color:#374151}
+  ul,ol{margin:8px 0;padding-left:20px}
+  li{margin:6px 0;font-size:15px;color:#374151}
+  .steps{display:grid;gap:12px;margin:14px 0 4px}
+  .step{
+    display:flex;gap:14px;align-items:flex-start;background:#F9FAFB;border:1px solid var(--border);
+    border-radius:14px;padding:14px 16px;
+  }
+  .step-num{
+    flex:0 0 28px;width:28px;height:28px;border-radius:50%;background:var(--primary);color:#fff;
+    font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;
+  }
+  .step-title{font-weight:600;color:#111827;font-size:15px;margin:0}
+  .step-desc{font-size:14px;color:#4B5563;margin:2px 0 0}
+  details{
+    border:1px solid var(--border);border-radius:14px;background:#fff;
+    padding:0 16px;margin:10px 0;transition:background .15s ease;
+  }
+  details[open]{background:#F9FBFF;border-color:#D6E6FF}
+  summary{
+    cursor:pointer;list-style:none;padding:14px 30px 14px 0;font-weight:600;font-size:15px;color:#111827;
+    position:relative;
+  }
+  summary::-webkit-details-marker{display:none}
+  summary::after{
+    content:"+";position:absolute;right:2px;top:13px;width:20px;text-align:center;
+    font-size:20px;font-weight:400;color:var(--primary);line-height:1;
+  }
+  details[open] summary::after{content:"–"}
+  details .answer{padding:0 0 14px;border-top:1px solid #EEF2F7;margin-top:0;padding-top:10px}
+  details .answer p,.answer li{font-size:14px;color:#374151;margin:6px 0}
+  code{
+    background:#F3F4F6;border-radius:6px;padding:1px 6px;font-size:13px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#1F2937;
+  }
+  pre{
+    background:#0F172A;color:#E2E8F0;border-radius:12px;padding:14px 16px;overflow-x:auto;
+    font-size:12.5px;line-height:1.6;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  .contact-box{
+    margin-top:14px;background:#F9FAFB;border:1px solid var(--border);border-radius:14px;padding:16px 18px;
+  }
+  .contact-box strong{color:#111827}
+  .disclaimer{font-size:13px;color:var(--secondary);margin-top:26px;padding-top:18px;border-top:1px solid var(--border)}
+  footer{
+    max-width:880px;margin:0 auto;padding:0 16px 48px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:13px;color:var(--secondary);
+  }
+  footer a{color:var(--secondary)}
+  footer a:hover{color:var(--primary)}
+  [hidden]{display:none !important}
+  @media (max-width:640px){
+    header.site{padding:32px 16px 56px}
+    main{margin:16px auto 0}
+    .brand-name{font-size:21px}
+    .card{padding:26px 20px;border-radius:18px}
+    .doc-title{font-size:24px}
+    h2{font-size:17px}
+    p,li{font-size:14.5px}
+  }
+  @media print{
+    header.site,.langbar,footer{display:none}
+    body{background:#fff}
+    main{margin:0;max-width:none;padding:0}
+    .card{box-shadow:none;border:none;padding:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <img src="icon.png" alt="CardCycle icon">
+    <div style="text-align:left">
+      <div class="brand-name">CardCycle · 卡期助手</div>
+      <div class="brand-sub">Support &amp; FAQ</div>
+    </div>
+  </div>
+</header>
+
+<nav class="langbar" aria-label="Language">
+  <div class="langbar-inner">
+    <button class="lang-btn" data-set-lang="en" type="button">English</button>
+    <button class="lang-btn" data-set-lang="zh-Hans" type="button">简体中文</button>
+    <button class="lang-btn" data-set-lang="zh-Hant" type="button">繁體中文</button>
+    <button class="lang-btn" data-set-lang="ja" type="button">日本語</button>
+  </div>
+</nav>
+
+<main>
+  <div class="card">
+
+    <!-- 简体中文 -->
+    
+    <section class="lang-content" data-lang="en" lang="en">
+      <h1 class="doc-title">Help &amp; Support</h1>
+      <p class="meta">CardCycle · Requires iOS 15.0 or later</p>
+      <p class="intro">Find help and answers to common questions about CardCycle. If you can't find what you need below, email us and include your device model, iOS version, and app version.</p>
+
+      <h2><span class="num">01</span>Getting started</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <p class="step-title">Add your first card</p>
+            <p class="step-desc">Tap the "+" button on the Home screen. Enter a nickname, bank, and last four digits, then choose the statement day and due date rule (due N days after statement, or a fixed day each month).</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <p class="step-title">Check the ranking for today</p>
+            <p class="step-desc">The Home screen sorts cards by interest-free days for spending today, longest first, and highlights the best card with a blue border. Open a card to preview any future date.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <p class="step-title">Turn on reminders and calendar</p>
+            <p class="step-desc">In a card's details, enable reminders 1, 3, or 7 days ahead. You can also write due dates to your system calendar in Settings and add a Home Screen widget.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2><span class="num">02</span>FAQ</h2>
+
+      <details open>
+        <summary>How is the interest-free period calculated?</summary>
+        <div class="answer">
+          <p>Using the statement day and due date rule you entered, CardCycle first decides which statement a purchase on that day (or on a date you pick) belongs to, then counts the calendar days from the purchase date to that statement's due date.</p>
+          <p>The "spending on statement day counts toward current statement" switch controls how statement-day purchases are assigned. Your issuer's statement and due date always prevail.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Why do two cards show different numbers of days?</summary>
+        <div class="answer">
+          <p>Because each card has its own statement day and due date rule. For a purchase today, a card whose statement has just closed and whose due date is furthest away usually gives the most interest-free days. The Home screen ranks the longest first automatically.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>I enabled reminders but didn't get a notification. Why?</summary>
+        <div class="answer">
+          <ul>
+            <li>Check iOS Settings → Notifications → CardCycle to confirm notifications are allowed, and check alert style and sound.</li>
+            <li>In the app, confirm both the global reminder switch and the card's reminder switch are on.</li>
+            <li>Confirm the chosen lead time hasn't already passed (for example, a 1-day reminder when the due date is less than a day away).</li>
+            <li>Check whether Focus or Do Not Disturb is delaying notification delivery.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>I don't see due dates in my system calendar.</summary>
+        <div class="answer">
+          <p>Go to Settings → Calendar Sync, confirm it is on and calendar access is allowed, then tap Refresh. If you cleared events earlier, turning it on again will recreate them. CardCycle only writes and removes repeating events it created and won't touch your other events.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>The widget is blank or not updating.</summary>
+        <div class="answer">
+          <p>Open the app once so data refreshes. If it still doesn't update, remove the widget and add it again. Widget refresh timing is scheduled by iOS and may be delayed in Low Power Mode or under system resource pressure.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>How do I turn on iCloud sync? What about a new phone?</summary>
+        <div class="answer">
+          <p>iCloud sync is a Pro feature. Sign in to the same Apple ID on both devices, then turn on Settings → iCloud Sync. If Pro isn't unlocked on the new device, tap Restore Purchases in Settings first.</p>
+          <p>You can also skip iCloud: go to Settings → Export Backup, export JSON or CSV, transfer it with AirDrop or Files, and import it on the new device.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>What is the CSV bulk import format?</summary>
+        <div class="answer">
+          <p>The first row is a header with these columns (<code>repaymentRule</code> is <code>after_statement</code> or <code>fixed_day</code>; the boolean switch uses <code>true</code> / <code>false</code>):</p>
+          <pre>cardName,bankName,cardNetwork,last4,expiry,billingDay,repaymentRule,repaymentValue,consumeOnBillingDayCountCurrentBill,creditLimit,note</pre>
+          <p>A preview is shown before importing. Imports are append-only and never overwrite existing cards. Wrap notes containing commas in double quotes.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Do I need to buy Pro again on a new phone?</summary>
+        <div class="answer">
+          <p>No. Pro is a one-time non-consumable purchase tied to your Apple ID. On the new device, open Settings → Restore Purchases. You won't be charged again.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>I forgot my app lock passcode.</summary>
+        <div class="answer">
+          <p>On the lock screen, choose Forgot Passcode and reset it using your security question. If you forgot the security question too, the only option is to uninstall and reinstall the app (local data will be erased), so keep a backup beforehand.</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>Does the app upload my card data or import bank statements?</summary>
+        <div class="answer">
+          <p>No, it does neither, by design. CardCycle is fully offline and only does local calculations and reminders. It does not connect to banks, fetch statements, make transactions, or query credit reports. See the <a href="privacy.html">Privacy Policy</a> for details.</p>
+        </div>
+      </details>
+
+      <h2><span class="num">03</span>Troubleshooting</h2>
+      <ul>
+        <li><strong>Results look wrong:</strong> check the card's statement day, due date rule (N days after statement / fixed day), and the "statement day counts toward current statement" switch. Then confirm your device date, time, and time zone are correct.</li>
+        <li><strong>Can't save a card:</strong> statement day and due date must be between 1 and 31. Credit cards need a statement day; installment loans only need a fixed due day.</li>
+        <li><strong>Reminders or calendar don't work:</strong> check the matching permission in system Settings, then toggle the feature off and on again in the app.</li>
+        <li><strong>Data is missing:</strong> check whether the app was reinstalled, the Apple ID changed, or Reset App was used. Restore from a JSON / CSV backup if you have one.</li>
+      </ul>
+
+      <h2><span class="num">04</span>Contact us</h2>
+      <p>When reporting an issue, please include:</p>
+      <ul>
+        <li>Device model (e.g. iPhone 15) and iOS version</li>
+        <li>App version (Settings → About)</li>
+        <li>Description and steps to reproduce, with screenshots if helpful</li>
+      </ul>
+      <div class="contact-box">
+        <p style="margin:0"><strong>Support email:</strong> <a href="mailto:deveoloper_2020@foxmail.com">deveoloper_2020@foxmail.com</a></p>
+        <p style="margin:6px 0 0;font-size:13px;color:#6B7280">We usually reply within 3 business days. Please do not send full card numbers, passwords, or verification codes by email.</p>
+      </div>
+
+      <p class="disclaimer">Disclaimer: CardCycle is a local date calculator and reminder tool. It does not provide banking, payment, lending, investment, or credit reporting services. Grace period results are based on the statement dates and rules you enter; your issuer's records always prevail.</p>
+    </section>
+
+    <section class="lang-content" data-lang="zh-Hans" lang="zh-Hans" hidden>
+      <h1 class="doc-title">帮助与支持</h1>
+      <p class="meta">CardCycle · 卡期助手 · 适用于 iOS 15.0 及以上版本</p>
+      <p class="intro">这里是卡期助手的使用帮助与常见问题。如果下面没有你要找的答案，欢迎发邮件给我们，并附上设备型号、iOS 版本和 App 版本。</p>
+
+      <h2><span class="num">01</span>快速开始</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <p class="step-title">添加你的第一张卡</p>
+            <p class="step-desc">在首页点右下角「+」，填写卡片昵称、银行、尾号后四位，选择账单日和还款规则（账单日后 N 天 / 每月固定日期），保存即可。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <p class="step-title">看首页排序，选今天刷哪张</p>
+            <p class="step-desc">首页按「今日刷卡免息天数」从长到短排序，最长的卡片置顶并用蓝色描边高亮。点进卡片可以选任意未来日期预览免息天数。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <p class="step-title">开启提醒和日历</p>
+            <p class="step-desc">在卡片详情里打开还款提醒，选择提前 1 / 3 / 7 天；也可以在设置里把还款日写入系统日历，并在主屏幕添加小组件。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2><span class="num">02</span>常见问题</h2>
+
+      <details open>
+        <summary>免息天数是怎么计算的？</summary>
+        <div class="answer">
+          <p>根据你填写的账单日和还款规则，先判断消费当天（或你选择的日期）计入哪一期账单，再计算该笔消费到这一期还款日之间的自然日天数。</p>
+          <p>「账单日当天消费计入本期」开关会影响账单日当天的归属：打开则计入本期，关闭则计入下期。实际账单与还款日请以发卡行记录为准。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>为什么两张卡的免息天数不一样？</summary>
+        <div class="answer">
+          <p>因为每张卡的账单日和还款规则不同。同样今天消费，离账单日越近、还款期限越长的卡，通常免息天数越长。首页会自动帮你把最长的排在最上面。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>我设置了提醒，为什么没收到通知？</summary>
+        <div class="answer">
+          <ul>
+            <li>到「系统设置 → 通知 → 卡期助手」确认已允许通知，并检查提醒样式与声音。</li>
+            <li>回到 App，确认设置里的全局提醒开关和该卡片的单卡提醒开关都已打开。</li>
+            <li>确认选择的提前天数还没有过去（例如提前 1 天提醒，但距离还款日已不足 1 天）。</li>
+            <li>检查是否开启了专注模式或勿扰模式，导致系统延迟展示通知。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>系统日历里没有看到还款日？</summary>
+        <div class="answer">
+          <p>请到「设置 → 日历同步」确认已开启并允许访问日历，然后点一次「刷新」。如果之前清除过，重新开启即可。App 只会写入和删除自己创建的循环事件，不会影响你的其他日程。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>桌面小组件不更新或显示空白？</summary>
+        <div class="answer">
+          <p>先打开一次 App 让数据刷新；如果仍不更新，长按小组件移除后重新添加。小组件刷新时机由 iOS 调度，低电量模式或系统资源紧张时可能延后。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>iCloud 同步怎么开启？换手机怎么办？</summary>
+        <div class="answer">
+          <p>iCloud 同步属于高级版功能。在新旧设备登录同一个 Apple ID 后，进入「设置 → iCloud 同步」开启即可。新设备如未解锁高级版，请先在设置里点「恢复购买」。</p>
+          <p>不想用 iCloud 也可以：在「设置 → 导出备份」导出 JSON 或 CSV，通过 AirDrop 或文件 App 传到新设备后导入。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>CSV 批量导入的格式是什么？</summary>
+        <div class="answer">
+          <p>第一行是表头，字段如下（<code>repaymentRule</code> 填 <code>after_statement</code> 或 <code>fixed_day</code>，开关填 <code>true</code> / <code>false</code>）：</p>
+          <pre>cardName,bankName,cardNetwork,last4,expiry,billingDay,repaymentRule,repaymentValue,consumeOnBillingDayCountCurrentBill,creditLimit,note</pre>
+          <p>导入前会显示预览；导入策略为「追加」，不会覆盖你已有的卡片。备注里如包含英文逗号，请用英文双引号包裹。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>换了手机，高级版需要重新买吗？</summary>
+        <div class="answer">
+          <p>不需要。高级版是一次性非消耗型内购，绑定你的 Apple ID。在新设备打开「设置 → 恢复购买」即可恢复，不需要重复付费。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>忘记启动密码怎么办？</summary>
+        <div class="answer">
+          <p>在启动锁界面选择「忘记密码」，通过你设置的密保问题重置。如果密保问题也忘记了，只能通过系统卸载重装 App 重新开始（本地数据会被清除），请提前做好备份。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>App 会联网上传我的卡片信息吗？能自动导入银行账单吗？</summary>
+        <div class="answer">
+          <p>不会上传，也不能自动导入账单——这是有意为之。本 App 完全离线，只做本地计算与提醒，不连接银行、不获取账单、不做交易、不查询征信。详细信息请看<a href="privacy.html">隐私政策</a>。</p>
+        </div>
+      </details>
+
+      <h2><span class="num">03</span>故障排查</h2>
+      <ul>
+        <li><strong>计算结果看起来不对：</strong>先检查卡片的账单日、还款规则（账单日后 N 天 / 每月固定日）和「账单日当天消费计入本期」开关；再确认系统日期、时间和时区设置正确。</li>
+        <li><strong>无法保存卡片：</strong>账单日和还款日必须在 1–31 之间；信用卡需要填写账单日，分期贷只需固定还款日。</li>
+        <li><strong>通知或日历没有生效：</strong>到系统设置检查对应权限，并回到 App 内重新开关一次。</li>
+        <li><strong>数据不见了：</strong>确认是否卸载重装过、是否切换过 Apple ID，或是否使用过「重置 App」。如有备份可通过 JSON / CSV 恢复。</li>
+      </ul>
+
+      <h2><span class="num">04</span>联系我们</h2>
+      <p>反馈问题时，请附上以下信息，能帮我们更快定位：</p>
+      <ul>
+        <li>设备型号（如 iPhone 15）与 iOS 版本</li>
+        <li>App 版本号（设置 → 关于）</li>
+        <li>问题描述与复现步骤，必要时附截图</li>
+      </ul>
+      <div class="contact-box">
+        <p style="margin:0"><strong>支持邮箱：</strong><a href="mailto:deveoloper_2020@foxmail.com">deveoloper_2020@foxmail.com</a></p>
+        <p style="margin:6px 0 0;font-size:13px;color:#6B7280">我们通常在 3 个工作日内回复。请勿在邮件中发送完整卡号、密码或验证码。</p>
+      </div>
+
+      <p class="disclaimer">免责声明：本 App 仅为个人本地日期计算与提醒工具，不提供银行、支付、信贷、投资或征信服务。免息天数基于你填写的账单日与还款规则计算，实际以发卡行或贷款机构记录为准。</p>
+    </section>
+
+    <section class="lang-content" data-lang="zh-Hant" lang="zh-Hant" hidden>
+      <h1 class="doc-title">協助與支援</h1>
+      <p class="meta">CardCycle · 卡期助手 · 適用於 iOS 15.0 以上版本</p>
+      <p class="intro">這裡是卡期助手的使用說明與常見問題。如果下方找不到你要的答案，歡迎寄信給我們，並附上裝置型號、iOS 版本與 App 版本。</p>
+
+      <h2><span class="num">01</span>快速開始</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <p class="step-title">新增你的第一張卡</p>
+            <p class="step-desc">在首頁點右下角「+」，填寫卡片暱稱、銀行、末四碼，選擇帳單日與還款規則（帳單日後 N 天／每月固定日期），儲存即可。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <p class="step-title">看首頁排序，選今天刷哪張</p>
+            <p class="step-desc">首頁依「今日刷卡免息天數」由長到短排序，最長的卡片置頂並以藍色邊框高亮。點進卡片可選任意未來日期預覽免息天數。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <p class="step-title">開啟提醒與行事曆</p>
+            <p class="step-desc">在卡片詳情開啟還款提醒，選擇提前 1／3／7 天；也可以在設定裡把還款日寫入系統行事曆，並在主畫面加入小工具。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2><span class="num">02</span>常見問題</h2>
+
+      <details open>
+        <summary>免息天數是怎麼計算的？</summary>
+        <div class="answer">
+          <p>依照你填寫的帳單日與還款規則，先判斷消費當天（或你選擇的日期）計入哪一期帳單，再計算該筆消費到這一期還款日之間的自然日天數。</p>
+          <p>「帳單日當天消費計入本期」開關會影響帳單日當天的歸屬：開啟則計入本期，關閉則計入下期。實際帳單與還款日請以發卡行紀錄為準。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>為什麼兩張卡的免息天數不一樣？</summary>
+        <div class="answer">
+          <p>因為每張卡的帳單日與還款規則不同。同樣在今天消費，離帳單日越近、還款期限越長的卡，通常免息天數越長。首頁會自動把最長的排在最上面。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>我設定了提醒，為什麼沒收到通知？</summary>
+        <div class="answer">
+          <ul>
+            <li>到「系統設定 → 通知 → 卡期助手」確認已允許通知，並檢查提示樣式與聲音。</li>
+            <li>回到 App，確認設定裡的全局提醒開關與該卡片的單卡提醒開關都已開啟。</li>
+            <li>確認所選的提前天數還沒過去（例如提前 1 天提醒，但距離還款日已不足 1 天）。</li>
+            <li>檢查是否開啟了專注模式或勿擾模式，導致系統延後顯示通知。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>系統行事曆裡沒有看到還款日？</summary>
+        <div class="answer">
+          <p>請到「設定 → 行事曆同步」確認已開啟並允許存取行事曆，然後點一次「重新整理」。如果之前清除過，重新開啟即可。App 只會寫入與刪除自己建立的循環事件，不會影響你的其他行程。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>桌面小工具不更新或顯示空白？</summary>
+        <div class="answer">
+          <p>先開啟一次 App 讓資料更新；如果仍不更新，長按小工具移除後重新加入。小工具更新時機由 iOS 排程，低耗電模式或系統資源緊張時可能延後。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>iCloud 同步怎麼開啟？換手機怎麼辦？</summary>
+        <div class="answer">
+          <p>iCloud 同步屬於進階版功能。在新舊裝置登入同一個 Apple ID 後，進入「設定 → iCloud 同步」開啟即可。新裝置如未解鎖進階版，請先在設定裡點「恢復購買」。</p>
+          <p>不想用 iCloud 也可以：在「設定 → 匯出備份」匯出 JSON 或 CSV，透過 AirDrop 或檔案 App 傳到新裝置後匯入。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>CSV 批次匯入的格式是什麼？</summary>
+        <div class="answer">
+          <p>第一列是表頭，欄位如下（<code>repaymentRule</code> 填 <code>after_statement</code> 或 <code>fixed_day</code>，開關填 <code>true</code>／<code>false</code>）：</p>
+          <pre>cardName,bankName,cardNetwork,last4,expiry,billingDay,repaymentRule,repaymentValue,consumeOnBillingDayCountCurrentBill,creditLimit,note</pre>
+          <p>匯入前會顯示預覽；匯入策略為「附加」，不會覆蓋你既有的卡片。備註如包含英文逗號，請用英文雙引號包住。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>換了手機，進階版需要重新買嗎？</summary>
+        <div class="answer">
+          <p>不需要。進階版是一次性非消耗型內購，綁定你的 Apple ID。在新裝置開啟「設定 → 恢復購買」即可恢復，不需重複付費。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>忘記啟動密碼怎麼辦？</summary>
+        <div class="answer">
+          <p>在啟動鎖畫面選擇「忘記密碼」，透過你設定的密保問題重設。如果密保問題也忘記了，只能透過系統卸載重裝 App 重新開始（本機資料會被清除），請提前做好備份。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>App 會連網上傳我的卡片資訊嗎？能自動匯入銀行帳單嗎？</summary>
+        <div class="answer">
+          <p>不會上傳，也不能自動匯入帳單——這是刻意設計。本 App 完全離線，只做本機計算與提醒，不連接銀行、不取得帳單、不進行交易、不查詢徵信。詳細資訊請看<a href="privacy.html">隱私權政策</a>。</p>
+        </div>
+      </details>
+
+      <h2><span class="num">03</span>疑難排解</h2>
+      <ul>
+        <li><strong>計算結果看起來不對：</strong>先檢查卡片的帳單日、還款規則（帳單日後 N 天／每月固定日）與「帳單日當天消費計入本期」開關；再確認系統日期、時間與時區設定正確。</li>
+        <li><strong>無法儲存卡片：</strong>帳單日與還款日必須介於 1–31；信用卡需要填寫帳單日，分期貸只需固定還款日。</li>
+        <li><strong>通知或行事曆沒有生效：</strong>到系統設定檢查對應權限，並回到 App 內重新開關一次。</li>
+        <li><strong>資料不見了：</strong>確認是否卸載重裝過、是否切換過 Apple ID，或是否使用過「重設 App」。如有備份可透過 JSON／CSV 恢復。</li>
+      </ul>
+
+      <h2><span class="num">04</span>聯絡我們</h2>
+      <p>回報問題時，請附上以下資訊，能幫我們更快定位：</p>
+      <ul>
+        <li>裝置型號（如 iPhone 15）與 iOS 版本</li>
+        <li>App 版本號（設定 → 關於）</li>
+        <li>問題描述與重現步驟，必要時附截圖</li>
+      </ul>
+      <div class="contact-box">
+        <p style="margin:0"><strong>支援信箱：</strong><a href="mailto:deveoloper_2020@foxmail.com">deveoloper_2020@foxmail.com</a></p>
+        <p style="margin:6px 0 0;font-size:13px;color:#6B7280">我們通常在 3 個工作天內回覆。請勿在郵件中傳送完整卡號、密碼或驗證碼。</p>
+      </div>
+
+      <p class="disclaimer">免責聲明：本 App 僅為個人本機日期計算與提醒工具，不提供銀行、支付、信貸、投資或徵信服務。免息天數基於你填寫的帳單日與還款規則計算，實際以發卡行或貸款機構紀錄為準。</p>
+    </section>
+
+    <section class="lang-content" data-lang="ja" lang="ja" hidden>
+      <h1 class="doc-title">ヘルプ・サポート</h1>
+      <p class="meta">CardCycle · iOS 15.0 以降に対応</p>
+      <p class="intro">CardCycle の使い方とよくある質問です。下記に答えが見つからない場合は、端末の機種、iOS のバージョン、アプリのバージョンを添えてメールでお問い合わせください。</p>
+
+      <h2><span class="num">01</span>はじめに</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <p class="step-title">最初のカードを追加</p>
+            <p class="step-desc">ホーム画面の「+」をタップし、ニックネーム、銀行、下 4 桁を入力して、締め日と返済日ルール（締め日の N 日後／毎月固定日）を選んで保存します。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <p class="step-title">今日使うカードを確認</p>
+            <p class="step-desc">ホーム画面は「今日使った場合の無利息日数」が長い順に並び、最長のカードが青い枠で上位に表示されます。カードを開けば任意の未来日もプレビューできます。</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <p class="step-title">リマインダーとカレンダーを設定</p>
+            <p class="step-desc">カード詳細で返済リマインダーをオンにし、1／3／7 日前を選びます。設定からシステムカレンダーへの書き込みやホーム画面ウィジェットの追加もできます。</p>
+          </div>
+        </div>
+      </div>
+
+      <h2><span class="num">02</span>よくある質問</h2>
+
+      <details open>
+        <summary>無利息日数はどのように計算されますか？</summary>
+        <div class="answer">
+          <p>入力した締め日と返済日ルールをもとに、その日（または選んだ日）の利用がどの請求期間に属するかを判定し、利用日からその期間の返済日までの暦日数を数えます。</p>
+          <p>「締め日の利用を当期に含める」スイッチで、締め日当日の扱いを切り替えられます。実際の請求と返済日はカード発行会社の記録が優先されます。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>カードによって日数が違うのはなぜですか？</summary>
+        <div class="answer">
+          <p>締め日と返済日ルールがカードごとに異なるためです。今日使う場合、締め日が近く返済期限が遠いカードほど無利息日数が長くなります。ホーム画面は自動で最長のものを上に表示します。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>リマインダーを設定したのに通知が来ません。</summary>
+        <div class="answer">
+          <ul>
+            <li>iOS の「設定 → 通知 → CardCycle」で通知が許可されているか、通知スタイルとサウンドを確認してください。</li>
+            <li>アプリ内の全体リマインダースイッチと、そのカードのリマインダースイッチの両方がオンか確認してください。</li>
+            <li>選んだ事前日数がすでに過ぎていないか確認してください（例：1 日前通知なのに返済日まで 1 日未満）。</li>
+            <li>集中モードやおやすみモードが通知の表示を遅らせていないか確認してください。</li>
+          </ul>
+        </div>
+      </details>
+
+      <details>
+        <summary>システムカレンダーに返済日が表示されません。</summary>
+        <div class="answer">
+          <p>「設定 → カレンダー同期」でオンになっているか、カレンダーへのアクセスが許可されているか確認し、「更新」をタップしてください。以前に削除した場合は、もう一度オンにすると再作成されます。CardCycle は自分で作成した繰り返し予定のみを書き込み・削除し、他の予定には触れません。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>ウィジェットが更新されない・空白になる。</summary>
+        <div class="answer">
+          <p>まずアプリを一度開いてデータを更新してください。それでも更新されない場合は、ウィジェットを長押しして削除し、もう一度追加してください。ウィジェットの更新タイミングは iOS が管理し、低電力モードなどでは遅れることがあります。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>iCloud 同期の設定方法と、機種変更の手順は？</summary>
+        <div class="answer">
+          <p>iCloud 同期は Pro 機能です。新旧の端末で同じ Apple ID にサインインし、「設定 → iCloud 同期」をオンにします。新しい端末で Pro が有効でない場合は、先に設定の「購入を復元」をタップしてください。</p>
+          <p>iCloud を使わない場合は、「設定 → バックアップを書き出す」から JSON または CSV を書き出し、AirDrop やファイル App で移して読み込むこともできます。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>CSV の一括読み込みの形式は？</summary>
+        <div class="answer">
+          <p>1 行目はヘッダーで、列は次のとおりです（<code>repaymentRule</code> は <code>after_statement</code> または <code>fixed_day</code>、スイッチは <code>true</code>／<code>false</code>）：</p>
+          <pre>cardName,bankName,cardNetwork,last4,expiry,billingDay,repaymentRule,repaymentValue,consumeOnBillingDayCountCurrentBill,creditLimit,note</pre>
+          <p>読み込み前にプレビューが表示されます。既存のカードは上書きせず追加のみ行います。メモにカンマを含む場合は二重引用符で囲んでください。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>機種変更で Pro を買い直す必要はありますか？</summary>
+        <div class="answer">
+          <p>いいえ。Pro は Apple ID に紐づく買い切りの非消耗型課金です。新しい端末の「設定 → 購入を復元」から復元でき、再度課金されることはありません。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>アプリロックのパスコードを忘れました。</summary>
+        <div class="answer">
+          <p>ロック画面で「パスコードを忘れた」を選び、設定した秘密の質問でリセットします。秘密の質問も忘れた場合は、アプリを削除して再インストールするしかありません（ローカルデータは消去されます）。事前にバックアップを取ってください。</p>
+        </div>
+      </details>
+
+      <details>
+        <summary>カード情報をアップロードしたり、銀行明細を自動取得したりしますか？</summary>
+        <div class="answer">
+          <p>どちらも行いません。これは意図的な設計です。CardCycle は完全にオフラインで、ローカルの計算とリマインダーのみを行います。銀行への接続、明細の取得、取引、信用情報の照会は行いません。詳しくは<a href="privacy.html">プライバシーポリシー</a>をご覧ください。</p>
+        </div>
+      </details>
+
+      <h2><span class="num">03</span>トラブルシューティング</h2>
+      <ul>
+        <li><strong>計算結果がおかしい：</strong>カードの締め日、返済日ルール（締め日後 N 日／毎月固定日）、「締め日の利用を当期に含める」スイッチを確認し、端末の日付・時刻・タイムゾーンが正しいか確認してください。</li>
+        <li><strong>カードを保存できない：</strong>締め日と返済日は 1〜31 の範囲である必要があります。クレジットカードは締め日が必要で、分割ローンは固定返済日のみで登録できます。</li>
+        <li><strong>通知やカレンダーが動かない：</strong>システム設定で該当の権限を確認し、アプリ内で一度オフ・オンし直してください。</li>
+        <li><strong>データが消えた：</strong>再インストール、Apple ID の変更、「アプリをリセット」を行っていないか確認してください。バックアップがあれば JSON／CSV から復元できます。</li>
+      </ul>
+
+      <h2><span class="num">04</span>お問い合わせ</h2>
+      <p>問題を報告する際は、以下を添えてください。</p>
+      <ul>
+        <li>端末の機種（例：iPhone 15）と iOS のバージョン</li>
+        <li>アプリのバージョン（設定 → このアプリについて）</li>
+        <li>問題の説明と再現手順、必要に応じてスクリーンショット</li>
+      </ul>
+      <div class="contact-box">
+        <p style="margin:0"><strong>サポートメール：</strong><a href="mailto:deveoloper_2020@foxmail.com">deveoloper_2020@foxmail.com</a></p>
+        <p style="margin:6px 0 0;font-size:13px;color:#6B7280">通常 3 営業日以内に返信します。カード番号の全文、パスワード、認証コードはメールで送らないでください。</p>
+      </div>
+
+      <p class="disclaimer">免責事項：CardCycle はローカルで日付を計算しリマインダーを表示するツールです。銀行、決済、融資、投資、信用情報のサービスは提供しません。無利息期間は入力された締め日と返済日ルールに基づいて計算され、実際の請求と返済日はカード発行会社の記録が優先されます。</p>
+    </section>
+
+    
+
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 CardCycle · 卡期助手</span>
+  <span><a href="support.html">支持 / Support</a> · <a href="privacy.html">隐私政策 / Privacy</a></span>
+</footer>
+
+<script>
+(function(){
+  var order = ['en','zh-Hans','zh-Hant','ja'];
+  var buttons = document.querySelectorAll('[data-set-lang]');
+  var sections = document.querySelectorAll('.lang-content');
+  function setLang(lang, save){
+    if(order.indexOf(lang) === -1) lang = 'en';
+    sections.forEach(function(sec){
+      sec.hidden = sec.getAttribute('data-lang') !== lang;
+    });
+    buttons.forEach(function(btn){
+      var active = btn.getAttribute('data-set-lang') === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.documentElement.setAttribute('lang', lang);
+    if(save){
+      try{ localStorage.setItem('cardcycle-lang', lang); }catch(e){}
+    }
+    var url = new URL(window.location.href);
+    url.searchParams.set('lang', lang);
+    try{ window.history.replaceState(null, '', url.toString()); }catch(e){}
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setLang(btn.getAttribute('data-set-lang'), true);
+    });
+  });
+  var params = new URLSearchParams(window.location.search);
+  var q = params.get('lang');
+  var saved = null;
+  try{ saved = localStorage.getItem('cardcycle-lang'); }catch(e){}
+  setLang(q || saved || 'en', false);
+})();
+</script>
+</body>
+</html>

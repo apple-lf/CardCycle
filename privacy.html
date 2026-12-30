@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CardCycle Privacy Policy / 隐私政策</title>
+<meta name="description" content="CardCycle（卡期助手）隐私政策：纯本地离线工具，不收集任何数据。">
+<link rel="icon" href="icon.png">
+<style>
+  :root{
+    --primary:#2563EB; --primary-2:#4FA3F0; --accent:#0EA5E9;
+    --text:#111827; --secondary:#6B7280; --border:#E5E7EB;
+    --bg:#F3F5FA; --card:#FFFFFF;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--primary);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header.site{
+    background:linear-gradient(135deg,#2E6BE0 0%,#4FA3F0 100%);
+    color:#fff;padding:44px 20px 76px;text-align:center;
+  }
+  .brand{display:flex;align-items:center;justify-content:center;gap:14px}
+  .brand img{width:56px;height:56px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+  .brand-name{font-size:24px;font-weight:700;letter-spacing:.3px}
+  .brand-sub{font-size:13px;opacity:.8;margin-top:6px}
+  .langbar{
+    position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  .langbar-inner{
+    max-width:880px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  }
+  .lang-btn{
+    appearance:none;border:1px solid var(--border);background:#fff;color:#374151;
+    padding:7px 14px;border-radius:999px;font-size:13px;cursor:pointer;font-family:inherit;
+    transition:all .15s ease;
+  }
+  .lang-btn:hover{border-color:var(--primary);color:var(--primary)}
+  .lang-btn.active{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600}
+  main{max-width:880px;margin:-36px auto 0;padding:0 16px 56px}
+  .card{
+    background:var(--card);border-radius:20px;border:1px solid rgba(17,24,39,.04);
+    box-shadow:0 18px 50px rgba(17,24,39,.08);padding:36px 40px;
+  }
+  .doc-title{font-size:30px;font-weight:700;margin:0 0 8px;letter-spacing:-.3px}
+  .meta{font-size:13px;color:var(--secondary);margin:0 0 26px}
+  .intro{font-size:15px;color:#374151;margin:0 0 8px}
+  .notice{
+    background:#F0F6FF;border:1px solid #D6E6FF;border-radius:14px;padding:16px 18px;margin:22px 0 6px;
+    font-size:14px;color:#1F3B73;
+  }
+  h2{font-size:19px;font-weight:700;margin:32px 0 10px;display:flex;gap:10px;align-items:baseline}
+  h2 .num{color:var(--primary);font-size:15px;font-weight:700;min-width:22px}
+  p{margin:8px 0;font-size:15px;color:#374151}
+  ul{margin:8px 0 8px;padding-left:20px}
+  li{margin:6px 0;font-size:15px;color:#374151}
+  .kv{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+  .kv th,.kv td{border:1px solid var(--border);padding:10px 12px;text-align:left;vertical-align:top}
+  .kv th{background:#F9FAFB;font-weight:600;color:#111827;width:34%}
+  .kv td{color:#374151}
+  .contact-box{
+    margin-top:14px;background:#F9FAFB;border:1px solid var(--border);border-radius:14px;padding:16px 18px;
+  }
+  .contact-box strong{color:#111827}
+  .disclaimer{font-size:13px;color:var(--secondary);margin-top:26px;padding-top:18px;border-top:1px solid var(--border)}
+  footer{
+    max-width:880px;margin:0 auto;padding:0 16px 48px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:13px;color:var(--secondary);
+  }
+  footer a{color:var(--secondary)}
+  footer a:hover{color:var(--primary)}
+  [hidden]{display:none !important}
+  @media (max-width:640px){
+    header.site{padding:32px 16px 56px}
+    main{margin:16px auto 0}
+    .brand-name{font-size:21px}
+    .card{padding:26px 20px;border-radius:18px}
+    .doc-title{font-size:24px}
+    h2{font-size:17px}
+    p,li{font-size:14.5px}
+  }
+  @media print{
+    header.site,.langbar,footer{display:none}
+    body{background:#fff}
+    main{margin:0;max-width:none;padding:0}
+    .card{box-shadow:none;border:none;padding:0}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="brand">
+    <img src="icon.png" alt="CardCycle icon">
+    <div style="text-align:left">
+      <div class="brand-name">CardCycle · 卡期助手</div>
+      <div class="brand-sub">Credit card grace period tracker</div>
+    </div>
+  </div>
+</header>
+
+<nav class="langbar" aria-label="Language">
+  <div class="langbar-inner">
+    <button class="lang-btn" data-set-lang="en" type="button">English</button>
+    <button class="lang-btn" data-set-lang="zh-Hans" type="button">简体中文</button>
+    <button class="lang-btn" data-set-lang="zh-Hant" type="button">繁體中文</button>
+    <button class="lang-btn" data-set-lang="ja" type="button">日本語</button>
+  </div>
+</nav>
+
+<main>
+  <div class="card">
+
+    <!-- 简体中文 -->
+    
+    <section class="lang-content" data-lang="en" lang="en">
+      <h1 class="doc-title">Privacy Policy</h1>
+      <p class="meta">Last updated: December 30, 2026 · Effective: December 30, 2026</p>
+      <p class="intro">CardCycle is a fully offline, on-device utility for credit card grace period calculation and repayment reminders. We believe your card details are your private data. This policy explains how the app handles information about you.</p>
+      <div class="notice"><strong>In one sentence:</strong> We do not operate a data-collecting server, require an account, or collect, upload, or sell any personal information. Your card data stays on your device; if you turn on iCloud sync, it stays only in your own private iCloud account.</div>
+
+      <h2><span class="num">01</span>Information we collect</h2>
+      <p>We collect no personal information, including but not limited to: name, email address, phone number, device identifiers, advertising identifiers, location, contacts, photo library contents, usage analytics, or crash logs.</p>
+      <p>The card nickname, bank, card network, last four digits, expiry date, statement day, due date rule, credit limit, and notes you enter are provided by you and used only on your device for display and calculation. They are never sent to the developer or any third party.</p>
+
+      <h2><span class="num">02</span>Data stored only on your device</h2>
+      <table class="kv">
+        <tr><th>Card profiles</th><td>Nickname, bank, card network, last four digits, expiry, statement day, due rule, credit limit, notes, card style</td></tr>
+        <tr><th>Reminder settings</th><td>On/off state, advance days (1 / 3 / 7 days)</td></tr>
+        <tr><th>Appearance</th><td>Solid color theme, or a custom card image you choose from your photo library</td></tr>
+        <tr><th>App lock</th><td>Face ID / Touch ID or passcode verification is handled by iOS; the app never accesses or stores biometric data</td></tr>
+      </table>
+      <p>This data is encrypted on your device with <strong>AES-256</strong> and can be protected by a Face ID / Touch ID or passcode app lock.</p>
+
+      <h2><span class="num">03</span>Permissions we request</h2>
+      <ul>
+        <li><strong>Notifications:</strong> used only for local repayment reminders scheduled by iOS. They do not pass through a developer server.</li>
+        <li><strong>Calendar:</strong> only when you turn it on, due dates are written to your system calendar as monthly repeating events, and can be cleared in the app at any time.</li>
+        <li><strong>Face ID / Touch ID:</strong> used only to unlock the app on your device; authentication is performed by iOS.</li>
+        <li><strong>Photos:</strong> only when you pick a custom card skin, the single image you select is read and stored in the app's local sandbox. It is not uploaded.</li>
+      </ul>
+      <p>All permissions are optional and can be changed in system Settings at any time. Declining a permission only disables the related feature.</p>
+
+      <h2><span class="num">04</span>iCloud sync (Pro feature)</h2>
+      <p>If you purchase Pro and turn on iCloud sync, your data is stored through Apple iCloud in your own private iCloud database, subject to Apple's terms and privacy policy. The developer cannot access, read, or decrypt this data.</p>
+      <p>You can turn sync off at any time in the app; data then remains only on your device. You can also manage or delete the data in iOS Settings → Apple ID → iCloud.</p>
+
+      <h2><span class="num">05</span>In-app purchases</h2>
+      <p>Pro is a one-time, non-consumable purchase processed by the Apple App Store. We do not receive or store your payment method, billing address, or any payment credentials. Apple provides us only with non-identifying transaction status to unlock features and restore purchases.</p>
+
+      <h2><span class="num">06</span>Sharing and third parties</h2>
+      <p>We never sell, rent, share, or transfer your data. The app contains no third-party advertising, analytics, attribution, crash reporting, or social SDKs, and makes no network requests to developer servers.</p>
+      <p>Data leaves your device only when you choose to export a JSON / CSV file through the system share sheet, AirDrop, or the Files app. Please keep exported files safe.</p>
+
+      <h2><span class="num">07</span>Retention and deletion</h2>
+      <p>Data remains on your device until you delete cards, use “Reset App”, or uninstall the app. Uninstalling removes local data; the developer keeps no server copy. If you used iCloud sync, you can delete that data in iCloud storage settings or turn sync off in the app.</p>
+
+      <h2><span class="num">08</span>Children's privacy</h2>
+      <p>CardCycle is not directed to children under 13 (or the lower age required in your region). We do not knowingly collect personal information from children. In fact, we do not collect personal information from anyone.</p>
+
+      <h2><span class="num">09</span>Security</h2>
+      <p>We use reasonable safeguards including on-device AES-256 encryption and the system app lock. However, no technology can guarantee absolute security. Please protect your device and passcode, and avoid sharing exported backup files with untrusted parties.</p>
+
+      <h2><span class="num">10</span>International users</h2>
+      <p>Because we do not operate servers, we do not transfer your card data across borders. If you use iCloud sync, that feature is provided by Apple under Apple's terms and applicable law.</p>
+
+      <h2><span class="num">11</span>Changes to this policy</h2>
+      <p>We may update this policy as features or legal requirements change, and will revise the “Last updated” date above. Material changes will be noted in the app's release notes. Continued use after an update means you accept the revised policy.</p>
+
+      <h2><span class="num">12</span>Contact us</h2>
+      <p>If you have any questions about this policy or our data practices, contact us at:</p>
+      <div class="contact-box">
+        <p style="margin:0"><strong>Email:</strong> <a href="mailto:deveoloper_2020@foxmail.com">deveoloper_2020@foxmail.com</a></p>
+        <p style="margin:6px 0 0;font-size:13px;color:#6B7280">We usually reply within 3 business days.</p>
+      </div>
+
+      <p class="disclaimer">Disclaimer: CardCycle is a local date calculator and reminder tool. It does not provide banking, payment, lending, investment, or credit reporting services. Grace period results are based on the statement dates and rules you enter; your issuer's statement and due date always prevail.</p>
+    </section>
+
+    <section class="lang-content" data-lang="zh-Hans" lang="zh-Hans" hidden>
+      <h1 class="doc-title">隐私政策</h1>
+      <p class="meta">更新日期：2026 年 12 月 30 日 · 生效日期：2026 年 12 月 30 日</p>
+      <p class="intro">卡期助手（CardCycle，以下简称“本 App”）是一款纯本地、离线的信用卡免息期计算与还款提醒工具。我们相信，卡片信息属于你的私人数据。本政策说明本 App 如何处理与你有关的信息。</p>
+      <div class="notice"><strong>一句话总结：</strong>我们不运营收集数据的服务器，不要求注册账号，不收集、不上传、不出售你的任何个人信息。你的卡片信息只保存在你的设备上；如你主动开启 iCloud 同步，则只保存在你本人的 iCloud 账户中。</div>
+
+      <h2><span class="num">01</span>我们收集哪些信息</h2>
+      <p>我们不收集任何个人信息，包括但不限于：姓名、邮箱、手机号、设备标识符、广告标识符、位置、通讯录、照片库列表、使用行为统计或崩溃日志。</p>
+      <p>你在 App 内录入的卡片昵称、银行、卡组织、尾号后四位、有效期、账单日、还款规则、额度、备注等信息，由你自行提供，仅用于本机展示与计算，不会发送给开发者或任何第三方。</p>
+
+      <h2><span class="num">02</span>仅保存在你设备上的数据</h2>
+      <table class="kv">
+        <tr><th>卡片档案</th><td>昵称、银行、卡组织、尾号后四位、有效期、账单日、还款规则、额度、备注、卡面样式</td></tr>
+        <tr><th>提醒设置</th><td>是否开启提醒、提前天数（1 / 3 / 7 天）</td></tr>
+        <tr><th>外观设置</th><td>纯色卡面配色，或你从相册中选择的自定义卡面图片</td></tr>
+        <tr><th>启动锁</th><td>由系统完成面容 ID / 触控 ID 或数字密码验证，本 App 不接触、不保存生物特征数据</td></tr>
+      </table>
+      <p>上述数据使用 <strong>AES-256</strong> 加密存储在你的设备上，并可选择开启面容 ID / 触控 ID 或数字密码启动锁。</p>
+
+      <h2><span class="num">03</span>权限用途</h2>
+      <ul>
+        <li><strong>通知：</strong>仅用于本地还款日提醒，由 iOS 本地通知调度，不经过开发者服务器。</li>
+        <li><strong>日历：</strong>仅在你主动开启时，将还款日写入你的系统日历（每月循环），可随时在 App 内清除。</li>
+        <li><strong>面容 ID / 触控 ID：</strong>仅用于本机解锁，身份验证由系统完成。</li>
+        <li><strong>照片：</strong>仅在你选择自定义卡面时读取你选中的那一张图片，图片保存在本机 App 沙盒中，不上传。</li>
+      </ul>
+      <p>所有权限均由你主动授权，可随时在系统“设置”中关闭；拒绝仅导致对应功能不可用，不影响其他功能。</p>
+
+      <h2><span class="num">04</span>iCloud 同步（高级功能）</h2>
+      <p>如你购买高级版并主动开启 iCloud 同步，数据将通过 Apple iCloud 存储在你本人的 iCloud 账户（私有数据库）中，并受 Apple 的服务条款与隐私政策约束。开发者没有访问、读取或解密这些数据的权限。</p>
+      <p>你可以随时在 App 内关闭同步；关闭后数据仅保存在本机。你也可以在系统“设置 → Apple ID → iCloud”中管理或删除相关数据。</p>
+
+      <h2><span class="num">05</span>内购与支付</h2>
+      <p>高级版为一次性非消耗型内购，由 Apple App Store 处理。我们不接收、不存储你的支付方式、账单地址或任何支付凭证。Apple 仅向我们提供不含个人身份信息的交易状态，用于解锁功能和恢复购买。</p>
+
+      <h2><span class="num">06</span>数据共享与第三方</h2>
+      <p>我们从不出售、出租、共享或转让你的数据。本 App 不包含任何第三方广告、统计分析、归因、崩溃上报或社交 SDK，也不会向开发者服务器发起网络请求。</p>
+      <p>只有当你主动使用系统分享面板导出 JSON / CSV 文件或通过 AirDrop、文件 App 保存备份时，数据才会离开你的设备；请你自行妥善保管导出的文件。</p>
+
+      <h2><span class="num">07</span>数据保留与删除</h2>
+      <p>数据仅保存在你的设备上，直到你在 App 内删除卡片、使用“重置 App”或卸载本 App。卸载后本地数据一并删除，开发者没有服务器副本可供保留或删除。若你开启过 iCloud 同步，可在系统 iCloud 存储管理中删除，或在 App 内关闭同步。</p>
+
+      <h2><span class="num">08</span>儿童隐私</h2>
+      <p>本 App 并非面向 13 岁以下儿童（或你所在地区法律规定的更低年龄）设计。我们不会有意收集儿童的个人信息；事实上，我们不收集任何用户的个人信息。</p>
+
+      <h2><span class="num">09</span>数据安全</h2>
+      <p>我们采用本机 AES-256 加密、系统启动锁等合理措施保护你的数据。但请理解，任何技术都无法保证绝对安全。请妥善保管设备和解锁密码，并避免将导出的备份文件分享给不可信的人。</p>
+
+      <h2><span class="num">10</span>国际用户</h2>
+      <p>由于我们不运营服务器，你的卡片数据不会由我们跨境传输。如你使用 iCloud 同步，该能力由 Apple 提供，按 Apple 的条款与适用法律处理。</p>
+
+      <h2><span class="num">11</span>政策更新</h2>
+      <p>当功能或法律要求发生变化时，我们可能更新本政策，并在本页更新“更新日期”。重大变更将在 App 版本更新说明中提示。更新后继续使用本 App，即视为你接受更新后的政策。</p>
+
+      <h2><span class="num">12</span>联系我们</h2>
+      <p>如你对本政策或数据实践有任何疑问，请通过以下方式联系：</p>
+      <div class="contact-box">
+        <p style="margin:0"><strong>邮箱：</strong><a href="mailto:deveoloper_2020@foxmail.com">deveoloper_2020@foxmail.com</a></p>
+        <p style="margin:6px 0 0;font-size:13px;color:#6B7280">我们通常在 3 个工作日内回复。</p>
+      </div>
+
+      <p class="disclaimer">免责声明：本 App 仅为个人本地日期计算与提醒工具，不提供银行、支付、信贷、投资或征信服务。免息天数基于你自行填写的账单日与还款规则计算，实际账单与还款日以发卡行或贷款机构的记录为准。</p>
+    </section>
+
+    <section class="lang-content" data-lang="zh-Hant" lang="zh-Hant" hidden>
+      <h1 class="doc-title">隱私權政策</h1>
+      <p class="meta">更新日期：2026 年 12 月 30 日 · 生效日期：2026 年 12 月 30 日</p>
+      <p class="intro">卡期助手（CardCycle，以下簡稱「本 App」）是一款純本機、離線的信用卡免息期計算與還款提醒工具。我們相信，卡片資訊屬於你的私人資料。本政策說明本 App 如何處理與你有關的資訊。</p>
+      <div class="notice"><strong>一句話總結：</strong>我們不營運收集資料的伺服器，不要求註冊帳號，不收集、不上傳、不出售你的任何個人資訊。你的卡片資訊只儲存在你的裝置上；若你主動開啟 iCloud 同步，則只儲存在你本人的 iCloud 帳號中。</div>
+
+      <h2><span class="num">01</span>我們收集哪些資訊</h2>
+      <p>我們不收集任何個人資訊，包括但不限於：姓名、電子郵件、手機號碼、裝置識別碼、廣告識別碼、位置、通訊錄、照片庫清單、使用行為統計或崩潰日誌。</p>
+      <p>你在 App 內輸入的卡片暱稱、銀行、卡組織、末四碼、有效期限、帳單日、還款規則、額度、備註等資訊，由你自行提供，僅用於本機顯示與計算，不會傳送給開發者或任何第三方。</p>
+
+      <h2><span class="num">02</span>僅儲存在你裝置上的資料</h2>
+      <table class="kv">
+        <tr><th>卡片檔案</th><td>暱稱、銀行、卡組織、末四碼、有效期限、帳單日、還款規則、額度、備註、卡面樣式</td></tr>
+        <tr><th>提醒設定</th><td>是否開啟提醒、提前天數（1 / 3 / 7 天）</td></tr>
+        <tr><th>外觀設定</th><td>純色卡面配色，或你從相簿選擇的自訂卡面圖片</td></tr>
+        <tr><th>啟動鎖</th><td>由系統完成 Face ID / Touch ID 或數字密碼驗證，本 App 不接觸、不儲存生物特徵資料</td></tr>
+      </table>
+      <p>上述資料使用 <strong>AES-256</strong> 加密儲存在你的裝置上，並可選擇開啟 Face ID / Touch ID 或數字密碼啟動鎖。</p>
+
+      <h2><span class="num">03</span>權限用途</h2>
+      <ul>
+        <li><strong>通知：</strong>僅用於本機還款日提醒，由 iOS 本機通知排程，不經過開發者伺服器。</li>
+        <li><strong>行事曆：</strong>僅在你主動開啟時，將還款日寫入你的系統行事曆（每月循環），可隨時在 App 內清除。</li>
+        <li><strong>Face ID / Touch ID：</strong>僅用於本機解鎖，身分驗證由系統完成。</li>
+        <li><strong>照片：</strong>僅在你選擇自訂卡面時讀取你選中的那一張圖片，圖片儲存在本機 App 沙盒中，不上傳。</li>
+      </ul>
+      <p>所有權限均由你主動授權，可隨時在系統「設定」中關閉；拒絕僅導致對應功能無法使用，不影響其他功能。</p>
+
+      <h2><span class="num">04</span>iCloud 同步（進階功能）</h2>
+      <p>若你購買進階版並主動開啟 iCloud 同步，資料將透過 Apple iCloud 儲存在你本人的 iCloud 帳號（私有資料庫）中，並受 Apple 的服務條款與隱私權政策約束。開發者沒有存取、讀取或解密這些資料的權限。</p>
+      <p>你可以隨時在 App 內關閉同步；關閉後資料僅儲存在本機。你也可以在系統「設定 → Apple ID → iCloud」中管理或刪除相關資料。</p>
+
+      <h2><span class="num">05</span>內購與付款</h2>
+      <p>進階版為一次性非消耗型內購，由 Apple App Store 處理。我們不接收、不儲存你的付款方式、帳單地址或任何付款憑證。Apple 僅向我們提供不含個人身分資訊的交易狀態，用於解鎖功能與恢復購買。</p>
+
+      <h2><span class="num">06</span>資料分享與第三方</h2>
+      <p>我們從不出售、出租、分享或轉讓你的資料。本 App 不包含任何第三方廣告、分析、歸因、崩潰回報或社群 SDK，也不會向開發者伺服器發起網路請求。</p>
+      <p>只有當你主動使用系統分享面板匯出 JSON / CSV 檔案或透過 AirDrop、檔案 App 儲存備份時，資料才會離開你的裝置；請你自行妥善保管匯出的檔案。</p>
+
+      <h2><span class="num">07</span>資料保留與刪除</h2>
+      <p>資料僅儲存在你的裝置上，直到你在 App 內刪除卡片、使用「重設 App」或卸載本 App。卸載後本機資料一併刪除，開發者沒有伺服器副本可供保留或刪除。若你曾開啟 iCloud 同步，可在系統 iCloud 儲存空間管理中刪除，或在 App 內關閉同步。</p>
+
+      <h2><span class="num">08</span>兒童隱私</h2>
+      <p>本 App 並非針對 13 歲以下兒童（或你所在地區法律規定的更低年齡）設計。我們不會有意收集兒童的個人資訊；事實上，我們不收集任何使用者的個人資訊。</p>
+
+      <h2><span class="num">09</span>資料安全</h2>
+      <p>我們採用本機 AES-256 加密、系統啟動鎖等合理措施保護你的資料。但請理解，任何技術都無法保證絕對安全。請妥善保管裝置與解鎖密碼，並避免將匯出的備份檔案分享給不可信的人。</p>
+
+      <h2><span class="num">10</span>國際使用者</h2>
+      <p>由於我們不營運伺服器，你的卡片資料不會由我們跨境傳輸。若你使用 iCloud 同步，該功能由 Apple 提供，依 Apple 的條款與適用法律處理。</p>
+
+      <h2><span class="num">11</span>政策更新</h2>
+      <p>當功能或法律要求發生變化時，我們可能更新本政策，並在本頁更新「更新日期」。重大變更將在 App 版本更新說明中提示。更新後繼續使用本 App，即視為你接受更新後的政策。</p>
+
+      <h2><span class="num">12</span>聯絡我們</h2>
+      <p>如你對本政策或資料實務有任何疑問，請透過以下方式聯絡：</p>
+      <div class="contact-box">
+        <p style="margin:0"><strong>電子郵件：</strong><a href="mailto:deveoloper_2020@foxmail.com">deveoloper_2020@foxmail.com</a></p>
+        <p style="margin:6px 0 0;font-size:13px;color:#6B7280">我們通常在 3 個工作天內回覆。</p>
+      </div>
+
+      <p class="disclaimer">免責聲明：本 App 僅為個人本機日期計算與提醒工具，不提供銀行、支付、信貸、投資或徵信服務。免息天數基於你自行填寫的帳單日與還款規則計算，實際帳單與還款日以發卡行或貸款機構的紀錄為準。</p>
+    </section>
+
+    <section class="lang-content" data-lang="ja" lang="ja" hidden>
+      <h1 class="doc-title">プライバシーポリシー</h1>
+      <p class="meta">最終更新日：2026 年 12 月 30 日 · 発効日：2026 年 12 月 30 日</p>
+      <p class="intro">CardCycle（カードサイクル）は、クレジットカードの無利息期間計算と返済日リマインダーのための、完全にローカル・オフラインのツールです。カード情報はあなたのプライベートなデータであると考えています。本ポリシーでは、本アプリによる情報の取り扱いを説明します。</p>
+      <div class="notice"><strong>要点：</strong>当社はデータを収集するサーバーを運営しておらず、アカウント登録も不要で、個人情報を収集・送信・販売しません。カード情報は端末内にのみ保存され、iCloud 同期を有効にした場合も、あなたご自身の iCloud アカウント内にのみ保存されます。</div>
+
+      <h2><span class="num">01</span>収集する情報</h2>
+      <p>氏名、メールアドレス、電話番号、端末識別子、広告識別子、位置情報、連絡先、写真ライブラリの内容、利用状況の分析、クラッシュログなど、いかなる個人情報も収集しません。</p>
+      <p>アプリ内で入力されたカードのニックネーム、銀行名、カードブランド、下 4 桁、有効期限、締め日、返済日ルール、利用枠、メモは、あなたが入力したものであり、端末内での表示と計算にのみ使用されます。開発者や第三者に送信されることはありません。</p>
+
+      <h2><span class="num">02</span>端末内にのみ保存されるデータ</h2>
+      <table class="kv">
+        <tr><th>カード情報</th><td>ニックネーム、銀行、カードブランド、下 4 桁、有効期限、締め日、返済日ルール、利用枠、メモ、カードデザイン</td></tr>
+        <tr><th>リマインダー設定</th><td>通知のオン／オフ、事前通知日数（1 / 3 / 7 日前）</td></tr>
+        <tr><th>外観設定</th><td>単色テーマ、または写真ライブラリから選択したカスタムカード画像</td></tr>
+        <tr><th>アプリロック</th><td>Face ID / Touch ID またはパスコードによる認証は iOS が行い、本アプリは生体情報にアクセスも保存もしません</td></tr>
+      </table>
+      <p>これらのデータは端末内で <strong>AES-256</strong> により暗号化して保存され、Face ID / Touch ID またはパスコードによるロックを設定できます。</p>
+
+      <h2><span class="num">03</span>権限の用途</h2>
+      <ul>
+        <li><strong>通知：</strong>ローカルの返済日リマインダーのみに使用します。iOS のローカル通知で処理され、開発者のサーバーは経由しません。</li>
+        <li><strong>カレンダー：</strong>あなたが有効にした場合のみ、返済日を毎月繰り返す予定としてシステムカレンダーに書き込みます。アプリ内でいつでも削除できます。</li>
+        <li><strong>Face ID / Touch ID：</strong>端末のロック解除のみに使用し、認証は iOS が行います。</li>
+        <li><strong>写真：</strong>カスタムカードデザインを選ぶときのみ、選択した 1 枚の画像を読み込み、アプリのローカル領域に保存します。送信はしません。</li>
+      </ul>
+      <p>すべての権限は任意で、システムの「設定」からいつでも変更できます。拒否しても他の機能は利用できます。</p>
+
+      <h2><span class="num">04</span>iCloud 同期（Pro 機能）</h2>
+      <p>Pro を購入して iCloud 同期を有効にすると、データは Apple iCloud を通じてあなたご自身の iCloud アカウント（プライベートデータベース）に保存され、Apple の利用規約とプライバシーポリシーに従います。開発者はこのデータにアクセス、閲覧、復号できません。</p>
+      <p>同期はアプリ内でいつでもオフにできます。オフにするとデータは端末内にのみ残ります。iOS の「設定 → Apple ID → iCloud」から管理・削除することもできます。</p>
+
+      <h2><span class="num">05</span>アプリ内課金</h2>
+      <p>Pro は Apple App Store が処理する買い切りの非消耗型課金です。当社は支払い方法、請求先住所、支払い情報を受け取ることも保存することもありません。Apple から提供されるのは、機能の解放と購入の復元に必要な個人を特定しない取引ステータスのみです。</p>
+
+      <h2><span class="num">06</span>第三者への提供</h2>
+      <p>当社はあなたのデータを販売、貸与、共有、譲渡しません。本アプリには第三者の広告、分析、アトリビューション、クラッシュレポート、SNS の SDK は含まれず、開発者のサーバーへの通信も行いません。</p>
+      <p>データが端末外に出るのは、あなたがシステムの共有シート、AirDrop、ファイル App を使って JSON / CSV を書き出すときだけです。書き出したファイルはご自身で安全に管理してください。</p>
+
+      <h2><span class="num">07</span>保存期間と削除</h2>
+      <p>データは、アプリ内でカードを削除するか、「アプリをリセット」するか、アプリを削除するまで端末内に保存されます。アンインストールするとローカルデータも削除され、開発者側にサーバー副本はありません。iCloud 同期を利用した場合は、iCloud のストレージ設定から削除するか、アプリ内で同期をオフにしてください。</p>
+
+      <h2><span class="num">08</span>子どものプライバシー</h2>
+      <p>本アプリは 13 歳未満の子ども（またはお住まいの地域の法律で定められたより低い年齢）を対象としていません。子どもの個人情報を故意に収集することはなく、そもそも誰の個人情報も収集しません。</p>
+
+      <h2><span class="num">09</span>セキュリティ</h2>
+      <p>端末内の AES-256 暗号化やシステムのアプリロックなど、合理的な保護措置を講じています。ただし、いかなる技術も完全な安全性を保証するものではありません。端末とパスコードを適切に管理し、書き出したバックアップファイルを信頼できない相手と共有しないでください。</p>
+
+      <h2><span class="num">10</span>海外のユーザー</h2>
+      <p>当社はサーバーを運営していないため、カードデータを当社が国境を越えて移転することはありません。iCloud 同期は Apple が提供する機能であり、Apple の規約と適用法に従います。</p>
+
+      <h2><span class="num">11</span>本ポリシーの変更</h2>
+      <p>機能や法的要件の変更に応じて本ポリシーを更新することがあり、本ページの「最終更新日」を改定します。重要な変更はアプリの更新説明に記載します。更新後も本アプリを継続して利用する場合、改定後のポリシーに同意したものとみなします。</p>
+
+      <h2><span class="num">12</span>お問い合わせ</h2>
+      <p>本ポリシーやデータの取り扱いについてご質問がある場合は、以下までご連絡ください。</p>
+      <div class="contact-box">
+        <p style="margin:0"><strong>メール：</strong><a href="mailto:deveoloper_2020@foxmail.com">deveoloper_2020@foxmail.com</a></p>
+        <p style="margin:6px 0 0;font-size:13px;color:#6B7280">通常 3 営業日以内に返信します。</p>
+      </div>
+
+      <p class="disclaimer">免責事項：CardCycle はローカルで日付を計算しリマインダーを表示するツールです。銀行、決済、融資、投資、信用情報のサービスは提供しません。無利息期間は入力された締め日と返済日ルールに基づいて計算され、実際の請求と返済日はカード発行会社の記録が優先されます。</p>
+    </section>
+
+    
+
+  </div>
+</main>
+
+<footer>
+  <span>© 2026 CardCycle · 卡期助手</span>
+  <span><a href="support.html">支持 / Support</a> · <a href="privacy.html">隐私政策 / Privacy</a></span>
+</footer>
+
+<script>
+(function(){
+  var order = ['en','zh-Hans','zh-Hant','ja'];
+  var buttons = document.querySelectorAll('[data-set-lang]');
+  var sections = document.querySelectorAll('.lang-content');
+  function setLang(lang, save){
+    if(order.indexOf(lang) === -1) lang = 'en';
+    sections.forEach(function(sec){
+      sec.hidden = sec.getAttribute('data-lang') !== lang;
+    });
+    buttons.forEach(function(btn){
+      var active = btn.getAttribute('data-set-lang') === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.documentElement.setAttribute('lang', lang);
+    if(save){
+      try{ localStorage.setItem('cardcycle-lang', lang); }catch(e){}
+    }
+    var url = new URL(window.location.href);
+    url.searchParams.set('lang', lang);
+    try{ window.history.replaceState(null, '', url.toString()); }catch(e){}
+  }
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      setLang(btn.getAttribute('data-set-lang'), true);
+    });
+  });
+  var params = new URLSearchParams(window.location.search);
+  var q = params.get('lang');
+  var saved = null;
+  try{ saved = localStorage.getItem('cardcycle-lang'); }catch(e){}
+  setLang(q || saved || 'en', false);
+})();
+</script>
+</body>
+</html>
